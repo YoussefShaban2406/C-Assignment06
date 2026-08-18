@@ -4,176 +4,379 @@
     {
         static void Main(string[] args)
         {
-            //Question01
-            // A) A struct is considered a value type, while a class is considered a reference type.
-            // B) Because Classes are reference types, they are stored on the heap and also they Support inheritance, Encapsulation and polymorphism.
+            //Part 01:
+            //Question 1
+            // A) Method Overloading is when i have the same method name but different parameters
+            //    Method Overriding is when i have the same method name and same parameters but different implementation in the derived class
+            // B) Static Binding is when the method to be called is determined at compile time. Dynamic Binding is when the method to be called is determined at runtime
 
-            //Question02
-            // A) Shipment is the Parent Class.
-            // B) ExpressShipment is the Child Class.
-            // C) TrackingCode is inherited from the Parent Class Shipment.
-            // D) Because it comprehend the idea of not repeating code.
+            //Question 2
+            // A) The sealed keyword is used to prevent a class from being inherited.
+            // B) Sealed Class Prevents the entire class from being inherited, Sealed Method Prevents a specific method from being overridden
+            // C) A sealed method cannot be overridden
 
-            //Question03
-            Console.Write("Enter Center Name: ");
-            string centerName = Console.ReadLine() ?? "";
+            //Part 02:
+            Driver driver = new Driver(
+    1,
+    "Ahmed Ali",
+    "01012345678"
+);
+
+            Console.WriteLine("===== DELIVERY CENTER =====");
+
+            string centerName;
+
+            do
+            {
+                Console.Write("Enter Center Name: ");
+                centerName = Console.ReadLine() ?? "";
+
+                if (string.IsNullOrWhiteSpace(centerName))
+                {
+                    Console.WriteLine("Center name cannot be empty.");
+                }
+
+            } while (string.IsNullOrWhiteSpace(centerName));
 
             DeliveryCenter center = new DeliveryCenter(centerName);
 
-            Console.WriteLine("\n===== Standard Shipment =====");
+            center.Driver = driver;
 
-            Console.Write("Tracking Code: ");
-            string standardTrackingCode = Console.ReadLine() ?? "";
+            for (int i = 0; i < 3; i++)
+            {
+                Console.WriteLine();
 
-            Console.Write("Description: ");
-            string standardDescription = Console.ReadLine() ?? "";
+                string shipmentType;
 
-            Console.Write("Weight: ");
-            double standardWeight = double.Parse(Console.ReadLine() ?? "0");
+                if (i == 0)
+                {
+                    shipmentType = "Standard";
+                }
+                else if (i == 1)
+                {
+                    shipmentType = "Express";
+                }
+                else
+                {
+                    shipmentType = "International";
+                }
 
-            Console.Write("Delivery Fee: ");
-            double standardDeliveryFee = double.Parse(Console.ReadLine() ?? "0");
+                Console.WriteLine($"===== {shipmentType} Shipment =====");
 
-            Console.Write("City: ");
-            string standardCity = Console.ReadLine() ?? "";
+                string trackingCode;
 
-            Console.Write("Street: ");
-            string standardStreet = Console.ReadLine() ?? "";
+                do
+                {
+                    Console.Write("Tracking Code: ");
+                    trackingCode = Console.ReadLine() ?? "";
 
-            Console.Write("Building Number: ");
-            int standardBuildingNumber =
-                int.Parse(Console.ReadLine() ?? "0");
+                    if (string.IsNullOrWhiteSpace(trackingCode))
+                    {
+                        Console.WriteLine("Tracking Code cannot be empty.");
+                    }
 
-            DeliveryAddress standardAddress =
-                new DeliveryAddress(
-                    standardCity,
-                    standardStreet,
-                    standardBuildingNumber
+                } while (string.IsNullOrWhiteSpace(trackingCode));
+
+                string description;
+
+                do
+                {
+                    Console.Write("Description: ");
+                    description = Console.ReadLine() ?? "";
+
+                    if (string.IsNullOrWhiteSpace(description))
+                    {
+                        Console.WriteLine("Description cannot be empty.");
+                    }
+
+                } while (string.IsNullOrWhiteSpace(description));
+
+                double weight;
+
+                while (true)
+                {
+                    Console.Write("Weight: ");
+
+                    if (double.TryParse(Console.ReadLine(), out weight) &&
+                        weight > 0)
+                    {
+                        break;
+                    }
+
+                    Console.WriteLine("Weight must be a valid number greater than 0.");
+                }
+
+                double deliveryFee;
+
+                while (true)
+                {
+                    Console.Write("Delivery Fee: ");
+
+                    if (double.TryParse(Console.ReadLine(), out deliveryFee) &&
+                        deliveryFee > 0)
+                    {
+                        break;
+                    }
+
+                    Console.WriteLine("Delivery Fee must be a valid number greater than 0.");
+                }
+
+                string city;
+
+                do
+                {
+                    Console.Write("City: ");
+                    city = Console.ReadLine() ?? "";
+
+                    if (string.IsNullOrWhiteSpace(city))
+                    {
+                        Console.WriteLine("City cannot be empty.");
+                    }
+
+                } while (string.IsNullOrWhiteSpace(city));
+
+                string street;
+
+                do
+                {
+                    Console.Write("Street: ");
+                    street = Console.ReadLine() ?? "";
+
+                    if (string.IsNullOrWhiteSpace(street))
+                    {
+                        Console.WriteLine("Street cannot be empty.");
+                    }
+
+                } while (string.IsNullOrWhiteSpace(street));
+
+                int buildingNumber;
+
+                while (true)
+                {
+                    Console.Write("Building Number: ");
+
+                    if (int.TryParse(Console.ReadLine(), out buildingNumber) &&
+                        buildingNumber > 0)
+                    {
+                        break;
+                    }
+
+                    Console.WriteLine("Building Number must be a valid number greater than 0.");
+                }
+
+                DeliveryAddress address = new DeliveryAddress(
+                    city,
+                    street,
+                    buildingNumber
                 );
 
-            StandardShipment standardShipment =
-                new StandardShipment(
-                    standardTrackingCode,
-                    standardDescription,
-                    standardWeight,
-                    standardDeliveryFee,
-                    standardAddress
-                );
+                if (i == 0)
+                {
+                    StandardShipment standardShipment =
+                        new StandardShipment(
+                            trackingCode,
+                            description,
+                            weight,
+                            deliveryFee,
+                            address
+                        );
 
-            Console.WriteLine("\n===== Express Shipment =====");
+                    center.AddShipment(standardShipment);
+                }
+                else if (i == 1)
+                {
+                    decimal extraFee;
 
-            Console.Write("Tracking Code: ");
-            string expressTrackingCode = Console.ReadLine() ?? "";
+                    while (true)
+                    {
+                        Console.Write("Extra Fee: ");
 
-            Console.Write("Description: ");
-            string expressDescription = Console.ReadLine() ?? "";
+                        if (decimal.TryParse(Console.ReadLine(), out extraFee) &&
+                            extraFee >= 0)
+                        {
+                            break;
+                        }
 
-            Console.Write("Weight: ");
-            double expressWeight = double.Parse(Console.ReadLine() ?? "0");
+                        Console.WriteLine("Extra Fee must be a valid number 0 or greater.");
+                    }
 
-            Console.Write("Delivery Fee: ");
-            double expressDeliveryFee = double.Parse(Console.ReadLine() ?? "0");
+                    ExpressShipment expressShipment =
+                        new ExpressShipment(
+                            trackingCode,
+                            description,
+                            weight,
+                            deliveryFee,
+                            address,
+                            extraFee
+                        );
 
-            Console.Write("City: ");
-            string expressCity = Console.ReadLine() ?? "";
+                    center.AddShipment(expressShipment);
+                }
+                else
+                {
+                    string destinationCountry;
 
-            Console.Write("Street: ");
-            string expressStreet = Console.ReadLine() ?? "";
+                    do
+                    {
+                        Console.Write("Destination Country: ");
+                        destinationCountry = Console.ReadLine() ?? "";
 
-            Console.Write("Building Number: ");
-            int expressBuildingNumber =
-                int.Parse(Console.ReadLine() ?? "0");
+                        if (string.IsNullOrWhiteSpace(destinationCountry))
+                        {
+                            Console.WriteLine("Destination Country cannot be empty.");
+                        }
 
-            Console.Write("Extra Fee: ");
-            decimal expressExtraFee =
-                decimal.Parse(Console.ReadLine() ?? "0");
+                    } while (string.IsNullOrWhiteSpace(destinationCountry));
 
-            DeliveryAddress expressAddress =
-                new DeliveryAddress(
-                    expressCity,
-                    expressStreet,
-                    expressBuildingNumber
-                );
+                    decimal customsFee;
 
-            ExpressShipment expressShipment =
-                new ExpressShipment(
-                    expressTrackingCode,
-                    expressDescription,
-                    expressWeight,
-                    expressDeliveryFee,
-                    expressAddress,
-                    expressExtraFee
-                );
+                    while (true)
+                    {
+                        Console.Write("Customs Fee: ");
 
-            Console.WriteLine("\n===== International Shipment =====");
+                        if (decimal.TryParse(Console.ReadLine(), out customsFee) &&
+                            customsFee >= 0)
+                        {
+                            break;
+                        }
 
-            Console.Write("Tracking Code: ");
-            string internationalTrackingCode = Console.ReadLine() ?? "";
+                        Console.WriteLine("Customs Fee must be a valid number 0 or greater.");
+                    }
 
-            Console.Write("Description: ");
-            string internationalDescription = Console.ReadLine() ?? "";
+                    InternationalShipment internationalShipment =
+                        new InternationalShipment(
+                            trackingCode,
+                            description,
+                            weight,
+                            deliveryFee,
+                            address,
+                            destinationCountry,
+                            customsFee
+                        );
 
-            Console.Write("Weight: ");
-            double internationalWeight =
-                double.Parse(Console.ReadLine() ?? "0");
+                    center.AddShipment(internationalShipment);
+                }
+            }
 
-            Console.Write("Delivery Fee: ");
-            double internationalDeliveryFee =
-                double.Parse(Console.ReadLine() ?? "0");
-
-            Console.Write("City: ");
-            string internationalCity = Console.ReadLine() ?? "";
-
-            Console.Write("Street: ");
-            string internationalStreet = Console.ReadLine() ?? "";
-
-            Console.Write("Building Number: ");
-            int internationalBuildingNumber =
-                int.Parse(Console.ReadLine() ?? "0");
-
-            Console.Write("Destination Country: ");
-            string destinationCountry = Console.ReadLine() ?? "";
-
-            Console.Write("Customs Fee: ");
-            decimal customsFee =
-                decimal.Parse(Console.ReadLine() ?? "0");
-
-            DeliveryAddress internationalAddress =
-                new DeliveryAddress(
-                    internationalCity,
-                    internationalStreet,
-                    internationalBuildingNumber
-                );
-
-            InternationalShipment internationalShipment =
-                new InternationalShipment(
-                    internationalTrackingCode,
-                    internationalDescription,
-                    internationalWeight,
-                    internationalDeliveryFee,
-                    internationalAddress,
-                    destinationCountry,
-                    customsFee
-                );
-
-            center.AddShipment(standardShipment);
-            center.AddShipment(expressShipment);
-            center.AddShipment(internationalShipment);
-
-            Console.WriteLine("\n==========================================");
+            Console.WriteLine();
+            Console.WriteLine("==========================================");
             Console.WriteLine($"       {center.CenterName}");
             Console.WriteLine("==========================================");
 
             center.PrintAllShipments();
 
-            Console.Write("\nEnter Tracking Code to Search: ");
-            string searchCode = Console.ReadLine() ?? "";
+            Console.WriteLine();
+            Console.WriteLine("===== DELIVERY HELPER =====");
+
+            for (int i = 0; i < center.Shipments.Length; i++)
+            {
+                if (center.Shipments[i] != null)
+                {
+                    DeliveryHelper.PrintShipmentDetails(center.Shipments[i]);
+                }
+            }
+
+            Console.WriteLine();
+            Console.WriteLine("===== UPDATE WEIGHT =====");
+
+            Shipment firstShipment = center[0];
+
+            if (firstShipment != null)
+            {
+                Console.WriteLine($"Original Weight: {firstShipment.WeightProperty}");
+
+                firstShipment.UpdateWeight(20);
+
+                Console.WriteLine(
+                    $"After UpdateWeight(double): {firstShipment.WeightProperty}"
+                );
+
+                firstShipment.UpdateWeight(10, 2);
+
+                Console.WriteLine(
+                    $"After UpdateWeight(double, double): {firstShipment.WeightProperty}"
+                );
+            }
+
+            Console.WriteLine();
+            Console.WriteLine("===== MIXED SHIPMENT ARRAY =====");
+
+            Shipment[] mixedShipments =
+            {
+    center[0],
+    center[1],
+    center[2]
+};
+
+            for (int i = 0; i < mixedShipments.Length; i++)
+            {
+                if (mixedShipments[i] != null)
+                {
+                    mixedShipments[i].PrintShipment();
+                }
+            }
+
+            Console.WriteLine();
+            Console.WriteLine("===== SEALED CLASS =====");
+
+            CompletedShipment completedShipment =
+                new CompletedShipment(
+                    "CMP001",
+                    "Completed Package",
+                    10,
+                    80,
+                    new DeliveryAddress(
+                        "Cairo",
+                        "Nasr City",
+                        15
+                    )
+                );
+
+            completedShipment.PrintShipment();
+
+            Console.WriteLine();
+            Console.WriteLine("===== SEALED METHOD =====");
+
+            PriorityInternationalShipment priorityShipment =
+                new PriorityInternationalShipment(
+                    "PRI001",
+                    "Priority International Package",
+                    12,
+                    120,
+                    new DeliveryAddress(
+                        "Cairo",
+                        "Airport Road",
+                        20
+                    ),
+                    "France",
+                    60
+                );
+
+            priorityShipment.GenerateCustomsReport();
+
+            Console.WriteLine();
+            Console.WriteLine("===== SEARCH SHIPMENT =====");
+
+            string searchCode;
+
+            do
+            {
+                Console.Write("Enter Tracking Code to Search: ");
+                searchCode = Console.ReadLine() ?? "";
+
+                if (string.IsNullOrWhiteSpace(searchCode))
+                {
+                    Console.WriteLine("Tracking Code cannot be empty.");
+                }
+
+            } while (string.IsNullOrWhiteSpace(searchCode));
 
             Shipment foundShipment = center[searchCode];
 
             if (foundShipment != null)
             {
-                Console.WriteLine("\nShipment Found:");
+                Console.WriteLine();
+                Console.WriteLine("Shipment Found:");
                 foundShipment.PrintShipment();
             }
             else
@@ -181,8 +384,22 @@
                 Console.WriteLine("Shipment not found.");
             }
 
-            Console.Write("\nEnter Tracking Code to Remove: ");
-            string removeCode = Console.ReadLine() ?? "";
+            Console.WriteLine();
+            Console.WriteLine("===== REMOVE SHIPMENT =====");
+
+            string removeCode;
+
+            do
+            {
+                Console.Write("Enter Tracking Code to Remove: ");
+                removeCode = Console.ReadLine() ?? "";
+
+                if (string.IsNullOrWhiteSpace(removeCode))
+                {
+                    Console.WriteLine("Tracking Code cannot be empty.");
+                }
+
+            } while (string.IsNullOrWhiteSpace(removeCode));
 
             bool removed = center.RemoveShipment(removeCode);
 
@@ -195,11 +412,13 @@
                 Console.WriteLine("Shipment not found.");
             }
 
-            Console.WriteLine("\n==========================================");
+            Console.WriteLine();
+            Console.WriteLine("==========================================");
             Console.WriteLine("       Remaining Shipments");
             Console.WriteLine("==========================================");
 
             center.PrintAllShipments();
+
         }
 
     }

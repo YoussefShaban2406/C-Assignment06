@@ -46,8 +46,18 @@ namespace C_Assignment06
                 }
             }
 
+        public Shipment(string trackingCode,string description,double weight,double deliveryFee,string city,string street,int buildingNumber)
+        {
+            TrackingCode = trackingCode;
+            Description = description;
+            Weight = weight;
+            DeliveryFee = deliveryFee;
 
-            public string TrackingCodeProperty
+            Destination = new DeliveryAddress(city,street,buildingNumber);
+        }
+
+
+        public string TrackingCodeProperty
             {
                 get { return TrackingCode; }
                 private set
@@ -102,7 +112,7 @@ namespace C_Assignment06
                 }
             }
 
-            public void PrintShipment()
+            public virtual void PrintShipment()
             {
                 Console.WriteLine("----- Shipment Information -----");
                 Console.WriteLine($"Tracking Code : {TrackingCode}");
@@ -114,5 +124,21 @@ namespace C_Assignment06
                 Console.WriteLine("--------------------------------");
             }
 
+        public void UpdateWeight(double newWeight)
+        {
+            if (newWeight > 0)
+            {
+                WeightProperty = newWeight;
+            }
         }
+
+        public void UpdateWeight(double newWeight, double extraPackingWeight)
+        {
+            if (newWeight > 0 && extraPackingWeight >= 0)
+            {
+                WeightProperty = newWeight + extraPackingWeight;
+            }
+        }
+
+    }
     }

@@ -6,6 +6,18 @@ namespace C_Assignment06
 {
     public class ExpressShipment : Shipment
     {
+        public ExpressShipment(string trackingCode,string description,double weight,double deliveryFee,string city,string street,int buildingNumber,decimal extraFee): base(
+        trackingCode,
+        description,
+        weight,
+        deliveryFee,
+        city,
+        street,
+        buildingNumber)
+        {
+            ExtraFee = extraFee;
+        }
+
         private decimal extraFee;
 
         public decimal ExtraFee
@@ -38,6 +50,12 @@ namespace C_Assignment06
             : base(trackingCode, description, weight, deliveryFee, destination)
         {
             ExtraFee = extraFee;
+        }
+
+        public override void PrintShipment()
+        {
+            base.PrintShipment();
+            Console.WriteLine($"Extra Fee     : {ExtraFee}");
         }
     }
 }

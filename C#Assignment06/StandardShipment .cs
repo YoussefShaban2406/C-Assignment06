@@ -6,13 +6,12 @@ namespace C_Assignment06
 {
     public class StandardShipment : Shipment
     {
-        public StandardShipment(
-            string trackingCode,
-            string description,
-            double weight,
-            double deliveryFee,
-            DeliveryAddress destination): base(trackingCode, description, weight, deliveryFee, destination)
+        public StandardShipment(string trackingCode,string description,double weight,double deliveryFee,DeliveryAddress destination): base(trackingCode,description, weight,deliveryFee,destination)
         {
+        }
+        public override void PrintShipment()
+        {
+            base.PrintShipment();
         }
     }
 }

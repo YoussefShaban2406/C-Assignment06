@@ -61,5 +61,19 @@ namespace C_Assignment06
             DestinationCountry = destinationCountry;
             CustomsFee = customsFee;
         }
+        public override void PrintShipment()
+        {
+            base.PrintShipment();
+            Console.WriteLine($"Destination Country: {DestinationCountry}");
+            Console.WriteLine($"Customs Fee       : {CustomsFee}");
+        }
+
+        public virtual void GenerateCustomsReport()
+        {
+            Console.WriteLine("----- Customs Report -----");
+            Console.WriteLine($"Destination Country: {DestinationCountry}");
+            Console.WriteLine($"Customs Fee       : {CustomsFee}");
+            Console.WriteLine("--------------------------");
+        }
     }
 }

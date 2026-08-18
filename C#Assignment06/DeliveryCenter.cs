@@ -9,6 +9,7 @@ namespace C_Assignment06
         private Shipment[] shipments;
 
         public string CenterName { get; set; }
+        public Driver Driver { get; set; }
 
         public Shipment[] Shipments
         {
